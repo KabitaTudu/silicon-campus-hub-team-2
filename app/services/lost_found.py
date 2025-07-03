@@ -52,3 +52,20 @@ def create_lost_found(
     db.commit()
     db.refresh(lost_found)
     return {"message": "Lost and found entry created", id: lost_found.id}
+
+# ----------------------------------------
+# DELETE /admin/lost-found/{id}/delete
+# ----------------------------------------
+@router.delete("/admin/lost-found/{id}/delete")
+def delete_lost_found(
+    id: int,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin)
+):
+    lost_found = db.query(LostFoundItem).filter(LostFoundItem.id == id).first()
+    if not lost_found:
+        raise HTTPException(status_code=404, detail="Lost and found entry not found")
+    
+    db.delete(lost_found)
+    db.commit()
+    return {"message": "Lost and found entry not deleted"}

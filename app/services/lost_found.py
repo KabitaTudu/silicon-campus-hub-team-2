@@ -21,7 +21,7 @@ def get_all_lost_found(db: Session = Depends(get_db)):
 # ---------------------------
 # GET /lost-found/{id}
 # ---------------------------
-@router.get("/lost-found/{id}", response_model=LostFoundItem)
+@router.get("/lost-found/{id}", response_model=LostFoundOut)
 def get_lost_found_by_id(
     id: int,
     db: Session = Depends(get_db)

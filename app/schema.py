@@ -24,6 +24,24 @@ class announcementOut(BaseModel):
     class Config:
         orm_mode = True
 
+# Schema for lost and found
+# For creating lost and found entry
+class LostFoundCreate(BaseModel):
+    title: str
+    description: str
+    is_found: bool
+
+# For getting lost and found entry
+class LostFoundOut(BaseModel):
+    id: int
+    title: str
+    description: str
+    is_found: bool
+    created_at: datetime
+
+    class Config:
+        orm_mode = True
+
 
 class Token(BaseModel):
     access_token: str

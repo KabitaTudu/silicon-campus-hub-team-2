@@ -17,3 +17,18 @@ def get_all_lost_found(db: Session = Depends(get_db)):
 
     print(lost_founds)
     return lost_founds
+
+# ---------------------------
+# GET /lost-found/{id}
+@router.get("/lost-found/{id}", response_model=LostFoundItem)
+def get_lost_found_by_id(
+    id: int,
+    db: Session = Depends(get_db)
+):
+    lost_found = db.query(LostFoundItem).filter(LostFoundItem.id == id).first()
+    if not lost_found:
+        raise HTTPException(status_code=404, detail="Lost and found entry not found")
+    
+    print(lost_found)
+    return lost_found
+

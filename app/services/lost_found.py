@@ -20,6 +20,7 @@ def get_all_lost_found(db: Session = Depends(get_db)):
 
 # ---------------------------
 # GET /lost-found/{id}
+# ---------------------------
 @router.get("/lost-found/{id}", response_model=LostFoundItem)
 def get_lost_found_by_id(
     id: int,
@@ -32,3 +33,22 @@ def get_lost_found_by_id(
     print(lost_found)
     return lost_found
 
+# ------------------------
+# POST /lost-found
+# ------------------------
+@router.post("/lost-found", status_code=201)
+def create_lost_found(
+    payload: LostFoundCreate,
+    db: Session = Depends(get_db),
+    current_user = User
+):
+    lost_found = LostFoundItem(
+        title = payload.title,
+        description = payload.content,
+        is_found = payload.is_found,
+        created_by = current_user.id
+    )
+    db.add(lost_found)
+    db.commit()
+    db.refresh(lost_found)
+    return {"message": "Lost and found entry created", id: lost_found.id}

@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from app.models import LostFoundItem, User
 from app.schema import LostFoundCreate, LostFoundOut
 from app.core.db import get_db
-from app.core.security import require_admin
+from app.core.security import require_admin, get_current_user
 from typing import List
 
 router = APIRouter()
@@ -40,18 +40,18 @@ def get_lost_found_by_id(
 def create_lost_found(
     payload: LostFoundCreate,
     db: Session = Depends(get_db),
-    current_user = User
+    current_user: User = Depends(get_current_user)
 ):
     lost_found = LostFoundItem(
         title = payload.title,
-        description = payload.content,
+        description = payload.description,
         is_found = payload.is_found,
-        created_by = current_user.id
+        created_by = current_user.username
     )
     db.add(lost_found)
     db.commit()
     db.refresh(lost_found)
-    return {"message": "Lost and found entry created", id: lost_found.id}
+    return {"message": "Lost and found entry created", "id": lost_found.id}
 
 # ----------------------------------------
 # DELETE /admin/lost-found/{id}/delete
@@ -68,4 +68,4 @@ def delete_lost_found(
     
     db.delete(lost_found)
     db.commit()
-    return {"message": "Lost and found entry not deleted"}
+    return {"message": "Lost and found entry deleted"}

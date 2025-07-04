@@ -37,6 +37,7 @@ class LostFoundOut(BaseModel):
     title: str
     description: str
     is_found: bool
+    created_by: str
     created_at: datetime
 
     class Config:

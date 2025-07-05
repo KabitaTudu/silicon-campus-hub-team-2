@@ -5,7 +5,7 @@ from app.models import User
 
 from app.schema import UserCreate, UserLogin, Token
 from app.core.db import get_db
-from app.core.security import get_password_hash, verify_password, create_access_token
+from app.core.security import get_password_hash, verify_password, create_access_token, get_current_user
 
 router = APIRouter()
 
@@ -49,5 +49,5 @@ def login_user(payload: UserLogin, db: Session = Depends(get_db)):
 
 
 @router.get("/logout")
-def logout_user():
-    return {"detail": "Logout successful. Client should discard token."}
+def logout_user(current_user: User = Depends(get_current_user)):
+    return {"detail": f"Logout successful for {current_user.username}. Client should discard token."}

@@ -44,6 +44,7 @@ def create_lost_found(
 ):
     lost_found = LostFoundItem(
         title = payload.title,
+        image_url = payload.image_url,
         description = payload.description,
         is_found = payload.is_found,
         created_by = current_user.username

@@ -42,7 +42,7 @@ def create_announcement(
 #------------------------------
 #GET/admin/announcenment/{id}
 #------------------------------
-@router.get("/admin/announcenment/{id}",response_model=announcementOut)
+'''@router.get("/admin/announcenment/{id}",response_model=announcementOut)
 def get_announcement(
     id: int,
     db: Session=Depends(get_db),
@@ -51,7 +51,7 @@ def get_announcement(
     announcement=db.query(Announcement).filter(Announcement.id==id).first()
     if not announcement:
         raise HTTPException(status_code=404 , detail="Announcement not found")
-    return announcement
+    return announcement'''
     
 
 # ----------------------------
@@ -70,3 +70,19 @@ def delete_announcement(
     db.delete(announcement)
     db.commit()
     return {"message": "Announcement deleted"}
+
+
+
+#------------------------------
+#GET/admin/announcenment/{id}
+#------------------------------
+@router.get("/admin/announcenment/{id}",response_model=announcementOut)
+def get_announcement(
+    id: int,
+    db: Session=Depends(get_db),
+    current_user: User= Depends(require_admin)    
+):
+    announcement=db.query(Announcement).filter(Announcement.id==id).first()
+    if not announcement:
+        raise HTTPException(status_code=404 , detail="Announcement not found")
+    return announcement

@@ -1,4 +1,4 @@
-# 🎓 Silicon Campus Hub – FastAPI Backend
+# 🎓 Silicon Campus Hub
 
 Welcome to the documentation of **Silicon Campus Hub**, a modular and secure API backend designed using **FastAPI**. This system handles campus services such as user authentication, announcements, and a robust lost & found feature.
 
@@ -110,8 +110,8 @@ app/
 
 ```bash
 # 1. Clone the repository
-git https://github.com/Syllogistek-System/silicon-campus-hub-team-2.git
-cd Syllogistek-System
+git clone https://github.com/Syllogistek-System/silicon-campus-hub-team-2/
+cd silicon-campus-hub-team-2
 
 # 2. Create virtual environment
 python -m venv env
@@ -150,23 +150,25 @@ Here you can:
 
 ## 👨‍💻 Team Members
 
-| Name                  | Silicon ID   | Email                             |
-|-----------------------|--------------|------------------------------------|
-| Jiban Sangram Biswal  | 24BCSH21     | cse.24bcsh21@silicon.ac.in         |
-| Karan Prakash Samal   | 24BCSA84     | cse.24bcsa84@silicon.ac.in         |
-| Kabita Tudu           | 24BCSJ21     | cse.24bcsj21@silicon.ac.in         |
-| Priya Singh           | 24BEEC89     | eee.24beec89@silicon.ac.in         |
+| Name                   | Silicon ID   | Email                              |
+|------------------------|--------------|-------------------------------------|
+| Jiban Sangram Biswal   | 24BCSH21     | cse.24bcsh21@silicon.ac.in          |
+| Karan Prakash Samal    | 24BCSA84     | cse.24bcsa84@silicon.ac.in          |
+| Kabita Tudu            | 24BCSJ21     | cse.24bcsj21@silicon.ac.in          |
+| Priya Singh            | 24BEEC89     | eee.24beec89@silicon.ac.in          |
+| Priyanshu Priyadarshi  | 24BEEB19     | eee.24beeb19@silicon.ac.in          |
 
 ---
 
 ## 🎯 Roles & Responsibilities
 
-| Team Member             | Responsibilities                                                                        |
-|--------------------------|-----------------------------------------------------------------------------------------|
-| **Jiban Sangram Biswal** | User authentication, JWT tokens, password validation                                   |
-| **Karan Prakash Samal**  | Announcement feature: endpoints, models, and schemas                                   |
-| **Kabita Tudu**          | Full Lost & Found module: CRUD endpoints, Swagger schema, router setup                 |
-| **Priya Singh**          | Documentation authoring, testing support, API validation using Swagger                 |
+| Team Member               | Responsibilities                                                                 |
+|---------------------------|----------------------------------------------------------------------------------|
+| **Jiban Sangram Biswal**  | User authentication, JWT tokens, password validation                            |
+| **Karan Prakash Samal**   | Announcement feature: endpoints, models, and schemas                            |
+| **Kabita Tudu**           | Full Lost & Found module: CRUD endpoints, Swagger schema, router setup          |
+| **Priya Singh**           | Documentation authoring, testing support, API validation using Swagger          |
+| **Priyanshu Priyadarshi** | End-to-end testing, Swagger UI usage, JWT token auth flow, run verification     |
 
 ---
 
@@ -176,4 +178,5 @@ The **Silicon Campus Hub** showcases how modern API design with FastAPI can tran
 
 ---
 
-> Built with 🐍 Python + 💡 FastAPI by students of **Silicon Institute of Technology**
+> Built with 🐍 Python + 💡 FastAPI by students of **Silicon Institute of Technology**  
+> GitHub Repository: [https://github.com/Syllogistek-System/silicon-campus-hub-team-2/](https://github.com/Syllogistek-System/silicon-campus-hub-team-2/)

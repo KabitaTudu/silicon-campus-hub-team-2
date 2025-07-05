@@ -61,17 +61,33 @@ from fastapi import HTTPException
 
 def validate_password_strength(password: str):
     if len(password) < 8:
-        raise HTTPException(status_code=400, detail="Password must be at least 8 characters long")
-    
+        raise HTTPException(
+            status_code=400,
+            detail="Password should contain at least 8 characters, 1 uppercase, 1 lowercase, 1 digit and 1 special character"
+        )
+
     if not re.search(r"[A-Z]", password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one uppercase letter")
-    
+        raise HTTPException(
+            status_code=400,
+            detail="Password should contain at least 8 characters, 1 uppercase, 1 lowercase, 1 digit and 1 special character"
+        )
+
     if not re.search(r"[a-z]", password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one lowercase letter")
-    
+        raise HTTPException(
+            status_code=400,
+            detail="Password should contain at least 8 characters, 1 uppercase, 1 lowercase, 1 digit and 1 special character"
+        )
+
     if not re.search(r"\d", password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one digit")
-    
+        raise HTTPException(
+            status_code=400,
+            detail="Password should contain at least 8 characters, 1 uppercase, 1 lowercase, 1 digit and 1 special character"
+        )
+
     if not re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
-        raise HTTPException(status_code=400, detail="Password must contain at least one special character")
+        raise HTTPException(
+            status_code=400,
+            detail="Password should contain at least 8 characters, 1 uppercase, 1 lowercase, 1 digit and 1 special character"
+        )
+
 

@@ -1,5 +1,6 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, ConfigDict
 from datetime import datetime
+from typing import Optional
 
 class UserCreate(BaseModel):
     username: str
@@ -23,6 +24,26 @@ class announcementOut(BaseModel):
 
     class Config:
         orm_mode = True
+
+# Schema for lost and found
+# For creating lost and found entry
+class LostFoundCreate(BaseModel):
+    title: str
+    image_url: Optional[str] = None
+    description: str
+    is_found: bool
+
+# For getting lost and found entry
+class LostFoundOut(BaseModel):
+    id: int
+    title: str
+    image_url: Optional[str] = None
+    description: str
+    is_found: bool
+    created_by: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes = True)
 
 
 class Token(BaseModel):

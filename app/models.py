@@ -44,6 +44,7 @@ class LostFoundItem(Base):
 
     id = Column(Integer, primary_key=True)
     title = Column(String)
+    image_url = Column(String, nullable=True)
     description = Column(Text)
     is_found = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.utcnow)

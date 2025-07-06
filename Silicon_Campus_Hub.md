@@ -114,8 +114,8 @@ git clone https://github.com/Syllogistek-System/silicon-campus-hub-team-2/
 cd silicon-campus-hub-team-2
 
 # 2. Create virtual environment
-python -m venv env
-source env/bin/activate      # On Windows: env\Scripts\activate
+python -m venv venv
+macos/linux: venv/bin/activate      # On Windows: venv\Scripts\activate
 
 # 3. Install dependencies
 pip install -r requirements.txt

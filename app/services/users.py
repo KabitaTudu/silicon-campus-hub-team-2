@@ -5,7 +5,13 @@ from app.models import User
 
 from app.schema import UserCreate, UserLogin, Token
 from app.core.db import get_db
-from app.core.security import get_password_hash, verify_password, create_access_token
+from app.core.security import (
+    get_password_hash,
+    verify_password,
+    create_access_token,
+    get_current_user,
+    validate_password_strength
+)
 
 router = APIRouter()
 
@@ -23,6 +29,8 @@ def register_user(payload: UserCreate, db: Session = Depends(get_db)):
     valid_roles = ["reader", "admin"]
     if payload.role not in valid_roles:
         payload.role = "reader"
+
+    validate_password_strength(payload.password)  # password check
 
     hashed_pw = get_password_hash(payload.password)
     new_user = User(
@@ -49,5 +57,5 @@ def login_user(payload: UserLogin, db: Session = Depends(get_db)):
 
 
 @router.get("/logout")
-def logout_user():
-    return {"detail": "Logout successful. Client should discard token."}
+def logout_user(current_user: User = Depends(get_current_user)):
+    return {"detail": f"Logout successful for {current_user.username}. Client should discard token."}

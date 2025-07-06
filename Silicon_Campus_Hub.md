@@ -64,7 +64,7 @@ silicon-campus-hub/
 │   │   └── security.py             # JWT, token handling, role management
 │   │
 │   ├── services/                   # API route handlers
-│   |    └── __init__.py
+│   |    ├── __init__.py
 |   |    ├── announcement.py        
 |   |    └── users.py
 │   │

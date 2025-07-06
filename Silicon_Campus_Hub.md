@@ -66,6 +66,7 @@ silicon-campus-hub/
 │   ├── services/                   # API route handlers
 │   |    ├── __init__.py
 |   |    ├── announcement.py        
+|   |    ├── lost_found.py
 |   |    └── users.py
 │   │
 │   ├── main.py                     # App entry point and router registration

@@ -54,20 +54,28 @@ Students can report lost items or search for found ones posted by others.
 ## 🗂️ Project Structure
 
 ```
-app/
+silicon-campus-hub/
 │
-├── core/
-│   ├── db.py              # Database setup and session
-│   └── security.py        # JWT token & admin/user access control
+├── app/
+│   ├── core/                       # Core configuration files
+│   │   ├── __init__.py
+│   │   ├── config.py               # Configuration (e.g., SECRET_KEY, DB URL)
+│   │   ├── db.py                   # Database engine and session
+│   │   └── security.py             # JWT, token handling, role management
+│   │
+│   ├── services/                   # API route handlers
+│       └── __init__.py
+│       │
+│       ├── main.py                 # App entry point and router registration
+│       ├── models.py               # SQLAlchemy models
+│       └── schema.py               # Pydantic schemas
 │
-├── models.py              # SQLAlchemy models
-├── schema.py              # Pydantic schemas
-├── services/
-│   ├── users.py
-│   ├── announcement.py
-│   └── lost_found.py
-│
-└── main.py                # FastAPI app with included routers
+├── .gitignore                      # Git ignore file
+├── LICENSE                         # License information
+├── README.md                       # Main project documentation
+├── Silicon_Campus_Hub.md           # Team-style documentation or project draft
+├── requirements.txt                # Python dependencies
+
 ```
 
 ---

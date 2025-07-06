@@ -64,11 +64,14 @@ silicon-campus-hub/
 │   │   └── security.py             # JWT, token handling, role management
 │   │
 │   ├── services/                   # API route handlers
-│       └── __init__.py
-│       │
-│       ├── main.py                 # App entry point and router registration
-│       ├── models.py               # SQLAlchemy models
-│       └── schema.py               # Pydantic schemas
+│   |    ├── __init__.py
+|   |    ├── announcement.py        
+|   |    ├── lost_found.py
+|   |    └── users.py
+│   │
+│   ├── main.py                     # App entry point and router registration
+│   ├── models.py                   # SQLAlchemy models
+│   └── schema.py                   # Pydantic schemas
 │
 ├── .gitignore                      # Git ignore file
 ├── LICENSE                         # License information

@@ -66,7 +66,7 @@ silicon-campus-hub/
 │   ├── services/                   # API route handlers
 │   |    └── __init__.py
 |   |    ├── announcement.py        
-|   |    ├── users.py
+|   |    └── users.py
 │   │
 │   ├── main.py                     # App entry point and router registration
 │   ├── models.py                   # SQLAlchemy models
